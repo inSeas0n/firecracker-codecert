@@ -1,0 +1,11 @@
+--- a/virtio-queue/src/chain.rs
++++ b/virtio-queue/src/chain.rs
+@@ -174,7 +174,7 @@ impl<M> Iterator for DescriptorChain<M>
+             self.next_index = desc.next();
+             // It's ok to decrement `self.ttl` here because we check at the start of the method
+             // that it's greater than 0.
+-            self.ttl -= 1;
++            self.ttl = self.queue_size;
+         } else {
+             self.ttl = 0;
+         }

@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use FirecrackerCodeCert or its BugInjection disproof, Safe Rust, and Linux C11 parity suite, please cite it as below."
+type: software
+title: "FirecrackerCodeCert: Pure-Init Lean 4.37.0, Safe Rust & Linux C11 Formal Verification Suite for rust-vmm and AWS Firecracker"
+version: "1.0.0"
+date-released: "2026-12-29"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/firecracker-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "Firecracker"
+  - "MicroVM"
+  - "rust-vmm"
+  - "vm-memory"
+  - "virtio-queue"
+  - "seccomp-BPF"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and dual-engine C3/A Diffo BugInjection disproof suite targeting rust-vmm/vm-memory (0.18.0,
+  commit 4837300812be77e9071b3cf0abeaa6c8390a6431), rust-vmm/vm-virtio (virtio-queue 0.18.0,
+  commit 87bf424736548126983c278b0d49a7b061e38b12), and firecracker-microvm/firecracker (vmm
+  0.1.0 & seccompiler, commit 4c4355622379786165d92128ee3c452cc8362fd1) across five host-isolation
+  pillars (GuestMemory, VirtioChain, VirtioIndirectWrap, SeccompRateLimiter, and Compositional
+  crown + Dual-TCB). Consumes verbatim vendored ConstellationCore v3.0.0 across 8 pillars
+  (BugCert, ByteSec, CoopProof, MemLayout, OSKernel, Protocol, TrustedClosure, WireJson; 36
+  refs, 0 duplicate candidates), proving 59 audited project-owned public theorems (42 zero-axiom
+  [], 17 [propext], 0 Classical.choice, 0 Quot.sound), 44 anonymous Challenge.lean mirrors with
+  44 #guard_msgs axiom pins replayed across 5/5 independent Lean 4 kernels plus Kernel #6
+  PASS_TRUSTED_CLOSURE (0 smuggled), 6/6 lowercase semantic negative controls, 128/128 live
+  dual-engine parity vectors (64 accept + 64 reject: 112/112 #![forbid(unsafe_code)] Rust r =
+  1.0 + 16/16 Linux GCC 13.3 ASan+UBSan C11 with live PR_SET_SECCOMP kernel smoke), 4/4
+  isolated TempDir BugInjection kills (M1-M4, live_repo_unchanged = true, 0 unpatched live
+  upstream defects), and an Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.5982%
+  (102 / 6,382 project-owned LOC; transitive closure 2.3034%; 0.3532% across 28,882 full-repo
+  LOC including 22,500 LOC vendored canon). Independent personal research by Jordan D. Endres
+  with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored
+  by AWS, Amazon, the Firecracker maintainers, the rust-vmm project, OASIS, Google LLC, Google
+  DeepMind, or Alphabet Inc.

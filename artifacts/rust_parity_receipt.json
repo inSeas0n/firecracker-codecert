@@ -1,0 +1,11 @@
+{
+  "checked_vectors": 112,
+  "matched_vectors": 112,
+  "mismatches": [],
+  "passed": true,
+  "pearson_r": 1.0,
+  "rust_vectors": 112,
+  "schema_version": "firecracker-rust-parity-v1",
+  "total_vectors": 128,
+  "zero_day_embargo_triggered": false
+}

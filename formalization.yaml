@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "FirecrackerCodeCert: Pure-Init Lean 4.37.0, Safe Rust & Linux C11 Formal Verification Suite for rust-vmm and AWS Firecracker"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and dual-engine C3/A Diffo BugInjection disproof suite targeting rust-vmm
+    `vm-memory` (0.18.0, commit 4837300812be77e9071b3cf0abeaa6c8390a6431), `vm-virtio` /
+    `virtio-queue` (0.18.0, commit 87bf424736548126983c278b0d49a7b061e38b12), and AWS
+    `firecracker` (`vmm 0.1.0` & `seccompiler`, commit 4c4355622379786165d92128ee3c452cc8362fd1).
+    Natively consumes verbatim vendored `ConstellationCore v3.0.0` across 8 canon pillars
+    (`BugCert`, `ByteSec`, `CoopProof`, `MemLayout`, `OSKernel`, `Protocol`, `TrustedClosure`,
+    `WireJson`; 36 refs, 0 duplicate candidates) to certify five MicroVM host-isolation pillars
+    (`P1` GuestAddrWrapFreeContainment, `P2` VirtioDescChainAcyclicBounded, `P3`
+    VirtioIndirectNonNestedAndWrapSafe, `P4` SeccompBpfDefaultKillAndTokenConservation, `P5`
+    Compositional crown + Anti-Goodhart Dual-TCB). Across 30 positive Pure-Init Lean modules under
+    `lean/` (`lake_dir = "lean"`, 29 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean`,
+    79/79 Lake jobs), proves 59 audited project-owned public theorems (42 zero-axiom `[]`, 17
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`), restates 44 anonymous headline examples
+    with 44 `#guard_msgs` axiom pins (`29 []`, `15 [propext]`) in `lean/Challenge.lean`, achieves
+    Palomar Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled), refutes 6/6 lowercase semantic
+    negative controls (`lean/neg/neg_01..06_*.lean`), verifies 128/128 Lean-emitted golden
+    vectors (64 accept + 64 reject: 112/112 `#![forbid(unsafe_code)]` Rust `pearson_r = 1.0` +
+    16/16 Linux GCC 13.3 ASan+UBSan C11 with live `PR_SET_SECCOMP` kernel smoke), catches 4/4
+    isolated `TemporaryDirectory()` isolation mutants (`M1`-`M4`, `live_repo_unchanged = true`,
+    `0` unpatched live upstream defects), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary
+    of 1.5982% (102 / 6,382 project-owned LOC; transitive closure 2.3034%; excluding 22,500 LOC
+    vendored canon; 28,882 full-repo LOC, 0.3532%). Independently replayed across 5/5 Lean 4
+    kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.OS"
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68M15"
+
+sources:
+  - title: "rust-vmm/vm-memory: Safe abstractions for accessing a VM's physical memory (0.18.0, commit 4837300812be77e9071b3cf0abeaa6c8390a6431)"
+    authors:
+      - "rust-vmm Contributors"
+    id: "https://github.com/rust-vmm/vm-memory"
+    type: "software"
+    location: "src/address.rs, src/guest_memory.rs, src/region.rs, src/mmap/"
+    relationship: "formalizes"
+    license: "Apache-2.0 OR BSD-3-Clause"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream commit 4837300812be77e9071b3cf0abeaa6c8390a6431 linked directly as a Cargo path dependency (features = ['backend-mmap']) under #![forbid(unsafe_code)]."
+  - title: "rust-vmm/vm-virtio (virtio-queue 0.18.0, commit 87bf424736548126983c278b0d49a7b061e38b12)"
+    authors:
+      - "rust-vmm Contributors"
+    id: "https://github.com/rust-vmm/vm-virtio"
+    type: "software"
+    location: "virtio-queue/src/chain.rs, virtio-queue/src/queue.rs, virtio-queue/src/defs.rs"
+    relationship: "formalizes"
+    license: "Apache-2.0 AND BSD-3-Clause"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream commit 87bf424736548126983c278b0d49a7b061e38b12 exercised via verbatim build.rs slice extraction under #![forbid(unsafe_code)]."
+  - title: "firecracker-microvm/firecracker (vmm 0.1.0 & seccompiler, commit 4c4355622379786165d92128ee3c452cc8362fd1)"
+    authors:
+      - "Amazon Web Services & Firecracker Contributors"
+    id: "https://github.com/firecracker-microvm/firecracker"
+    type: "software"
+    location: "src/vmm/src/rate_limiter/mod.rs, src/vmm/src/seccomp.rs, src/seccompiler/src/, resources/seccomp/x86_64-unknown-linux-musl.json"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream commit 4c4355622379786165d92128ee3c452cc8362fd1 (23 LF-canonical SHA-256-locked files across all 3 upstreams in artifacts/upstream_pin.json)."
+  - title: "ConstellationCore v3.0.0: Shared Pure-Init Lean 4 Verification Canon"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon v3.0.0 (1,186,139 B, 22,500 stripped code LOC, SHA-256 0913be806d54483676e3aad9579486d5737421653eecd404dbee34c8b7ff178e), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v3.0.0 natively across BugCert, ByteSec, CoopProof, MemLayout,
+      OSKernel, Protocol, TrustedClosure, and WireJson (36 canon refs, 0 duplicate candidates).
+  - id: "https://doi.org/10.5281/zenodo.25451905"
+    relationship: "other"
+    note: >-
+      Companion Rust verification campaign (RustlsCodeCert) in the @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25638132"
+    relationship: "other"
+    note: >-
+      Companion Rust protocol verification campaign (HyperCodeCert) in the @inSeas0n Research
+      Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        Palomar Kernel #6 `#trusted_closure` audit (`0` smuggled), 6/6 lowercase semantic negative
+        controls (`lean/neg/neg_01..06_*.lean`), dual-engine golden-vector parity (112 Safe Rust
+        vectors under `#![forbid(unsafe_code)]` + 16 Linux C11 GCC 13.3 ASan+UBSan vectors with
+        live `PR_SET_SECCOMP` smoke + tampered mutant negative controls), 4/4 `BugInjection/`
+        machine-checked disproofs, isolated TempDir reintroduction (`rust_harness/`,
+        `c_seccomp_harness/`, `patches/`, `scripts/run_cve_reintro.py`, `scripts/trust_audit.py`),
+        and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Cargo Rust + WSL2 GCC 13.3 C11 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, disproofs, negative controls, safe Rust and Linux C11 parity
+    checks, isolated BugInjection runs, Kernel #6 closure audit, and 5-kernel replays (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by AWS, Amazon, the Firecracker maintainers, the rust-vmm project,
+    OASIS, Google LLC, Google DeepMind, or Alphabet Inc.
+
+status:
+  scope: >-
+    Covers 30 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 29
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean` v3.0.0; 79/79
+    Lake jobs, 0 `sorry`, 0 Mathlib), 6 lowercase semantic negative controls
+    (`lean/neg/neg_01..06_*.lean`), 4 surgical unified diffs (`patches/m01..m04_*.diff`), a
+    `#![forbid(unsafe_code)]` Cargo parity & witness harness (`rust_harness/`), and a Linux C11
+    ASan+UBSan seccomp-BPF harness (`c_seccomp_harness/`). `lean/VerifyAxioms.lean` audits all 59
+    project-owned public theorems (42 zero-axiom `[]`, 17 `[propext]`, 0 `Classical.choice`, 0
+    `Quot.sound`). `lean/Challenge.lean` restates 44 anonymous headline examples and axiom-pins
+    44 flagship theorems (29 zero-axiom `[]`, 15 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`,
+    0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "FirecrackerCodeCert.Proofs.Compositional.firecracker_end_to_end_crown"
+      file: "lean/FirecrackerCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.Compositional.firecracker_crown_inhabited"
+      file: "lean/FirecrackerCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.Compositional.antiGoodhart_dualTcb_dominates"
+      file: "lean/FirecrackerCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.Compositional.firecracker_memLayout_trustedClosure_bridge"
+      file: "lean/FirecrackerCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.GuestMemory.checkedAddU64_eq_some_iff"
+      file: "lean/FirecrackerCodeCert/Proofs/GuestMemoryProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.GuestMemory.evalGuestRange_safe"
+      file: "lean/FirecrackerCodeCert/Proofs/GuestMemoryProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.GuestMemory.guestMemObsSys_all_reachable_safe"
+      file: "lean/FirecrackerCodeCert/Proofs/GuestMemoryProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.VirtioChain.walkDescChain_steps_le_queueSize"
+      file: "lean/FirecrackerCodeCert/Proofs/VirtioChainProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.VirtioChain.evalDescChain_safe"
+      file: "lean/FirecrackerCodeCert/Proofs/VirtioChainProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.VirtioChain.virtioChainObsSys_all_reachable_safe"
+      file: "lean/FirecrackerCodeCert/Proofs/VirtioChainProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.VirtioIndirectWrap.wrappingSubU16_wrap_boundary"
+      file: "lean/FirecrackerCodeCert/Proofs/VirtioIndirectWrapProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.VirtioIndirectWrap.checkIndirectTable_rejects_nested"
+      file: "lean/FirecrackerCodeCert/Proofs/VirtioIndirectWrapProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.VirtioIndirectWrap.evalIndirectWrap_safe"
+      file: "lean/FirecrackerCodeCert/Proofs/VirtioIndirectWrapProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.SeccompRateLimiter.evalCompiledSeccomp_exact"
+      file: "lean/FirecrackerCodeCert/Proofs/SeccompRateLimiterProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.SeccompRateLimiter.evalCompiledSeccomp_wrong_arch_kills"
+      file: "lean/FirecrackerCodeCert/Proofs/SeccompRateLimiterProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.SeccompRateLimiter.evalSeccompRate_safe"
+      file: "lean/FirecrackerCodeCert/Proofs/SeccompRateLimiterProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Proofs.SeccompRateLimiter.tokenBucketForceReplenish_bounded"
+      file: "lean/FirecrackerCodeCert/Proofs/SeccompRateLimiterProofs.lean"
+      sorry_count: 0
+    - declaration: "FirecrackerCodeCert.Spec.allGoldenVectors_parity_certified"
+      file: "lean/FirecrackerCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.all_four_bugs_disproved"
+      file: "lean/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.liveBugSlots_all_pass"
+      file: "lean/BugInjection/All.lean"
+      sorry_count: 0

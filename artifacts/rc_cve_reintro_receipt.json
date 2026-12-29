@@ -1,0 +1,74 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "firecracker-codecert",
+  "total_cases": 4,
+  "passed_cases": 4,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M1_VMMEM_WRAPPING_GPA_ADD",
+        "WITNESS_M1_VMMEM_WRAPPING_GPA_ADD"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_VMMEM_WRAPPING_GPA_ADD', 'WITNESS_M1_VMMEM_WRAPPING_GPA_ADD']"
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE",
+        "WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE', 'WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE']"
+    },
+    {
+      "case_id": "M3",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT",
+        "WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT', 'WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT']"
+    },
+    {
+      "case_id": "M4",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW",
+        "WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW', 'WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW']"
+    }
+  ],
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

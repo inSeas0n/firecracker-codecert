@@ -1,0 +1,22 @@
+{
+  "case_id": "M4",
+  "category": "Mutants",
+  "pillar": "P4",
+  "upstream_repo": "https://github.com/firecracker-microvm/firecracker",
+  "target_files": [
+    "c_seccomp_harness/seccomp_bpf_parity.c",
+    "third_party/firecracker/src/vmm/src/rate_limiter/mod.rs"
+  ],
+  "patch": "patches/m04_seccomp_default_allow_and_bucket_overflow.diff",
+  "expected_witness_token": "WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW",
+  "lean_disproof": "BugInjection.Mutants.M4_SeccompDefaultAllowAndBucketOverflow.buggy_not_safe",
+  "counterexample": {
+    "arch": 3221225534,
+    "wrong_arch": 1073741827,
+    "unlisted_syscall_nr": 101,
+    "bucket_size": 1000,
+    "reduce_tokens": 200,
+    "force_add": 900,
+    "unclamped_budget": 1700
+  }
+}

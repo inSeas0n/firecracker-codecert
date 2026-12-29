@@ -1,0 +1,25 @@
+--- a/c_seccomp_harness/seccomp_bpf_parity.c
++++ b/c_seccomp_harness/seccomp_bpf_parity.c
+@@ -81,8 +81,8 @@
+         out[k++] = (struct sock_filter)BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW);
+     }
+ 
+-    /* Fail-closed default action for every unlisted syscall. */
+-    out[k++] = (struct sock_filter)BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS);
++    /* M4 MUTANT: fail-open default allow on unlisted syscalls. */
++    out[k++] = (struct sock_filter)BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW);
+     return k;
+ }
+ 
+--- a/third_party/firecracker/src/vmm/src/rate_limiter/mod.rs
++++ b/third_party/firecracker/src/vmm/src/rate_limiter/mod.rs
+@@ -262,7 +262,8 @@
+             );
+             return;
+         }
+-        self.budget = std::cmp::min(self.budget.saturating_add(tokens), self.size);
++        // M4 MUTANT: drop capacity clamp self.size in force_replenish
++        self.budget = self.budget.saturating_add(tokens);
+     }
+ 
+     /// Returns the capacity of the token bucket.

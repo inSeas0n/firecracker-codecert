@@ -1,0 +1,16 @@
+{
+  "case_id": "M2",
+  "category": "Mutants",
+  "pillar": "P2",
+  "upstream_repo": "https://github.com/rust-vmm/vm-virtio",
+  "target_file": "virtio-queue/src/chain.rs",
+  "patch": "patches/m02_virtio_drop_chain_ttl_cycle.diff",
+  "expected_witness_token": "WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE",
+  "lean_disproof": "BugInjection.Mutants.M2_VirtioDropChainTtlCycle.buggy_not_safe",
+  "counterexample": {
+    "queue_size": 4,
+    "head_idx": 0,
+    "cycle": [0, 1, 0],
+    "probe_limit": 8
+  }
+}

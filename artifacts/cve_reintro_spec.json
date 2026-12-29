@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "target_stack": "rust-vmm (vm-memory 0.18.0, virtio-queue 0.18.0) + firecracker (vmm 0.1.0, seccomp-BPF)",
+  "patch_cwd": ".",
+  "verifier_cwd": ".",
+  "timeout_sec": 360,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "target",
+    "third_party/firecracker/tests",
+    "third_party/firecracker/docs",
+    "third_party/firecracker/build"
+  ],
+  "cases": [
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "advisory": "MUTANT-VMMEM-WRAPPING-GPA-ADD",
+      "mode": "fail_detect",
+      "patch": "patches/m01_vmmem_wrapping_gpa_add.diff",
+      "patch_cwd": "third_party/vm-memory",
+      "patch_sha256": "0ffc3df60233e62715b34e92a70cab9065bbf3acc39b5f6e06a71aa0bd225262",
+      "test_name": "m1_vmmem_wrapping_gpa_add",
+      "expected_witness_token": "WITNESS_M1_VMMEM_WRAPPING_GPA_ADD",
+      "expected_tokens": [
+        "WITNESS_M1_VMMEM_WRAPPING_GPA_ADD"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M1",
+        "--expected-token",
+        "WITNESS_M1_VMMEM_WRAPPING_GPA_ADD",
+        "--test-name",
+        "m1_vmmem_wrapping_gpa_add"
+      ]
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "advisory": "MUTANT-VIRTIO-DROP-CHAIN-TTL-CYCLE",
+      "mode": "fail_detect",
+      "patch": "patches/m02_virtio_drop_chain_ttl_cycle.diff",
+      "patch_cwd": "third_party/vm-virtio",
+      "patch_sha256": "1357dd29d5ea48a3f56a437fc7833c0c807d5bd8133972c18fe3b1b98d10e6f7",
+      "test_name": "m2_virtio_drop_chain_ttl_cycle",
+      "expected_witness_token": "WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE",
+      "expected_tokens": [
+        "WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M2",
+        "--expected-token",
+        "WITNESS_M2_VIRTIO_DROP_CHAIN_TTL_CYCLE",
+        "--test-name",
+        "m2_virtio_drop_chain_ttl_cycle"
+      ]
+    },
+    {
+      "case_id": "M3",
+      "category": "Mutants",
+      "advisory": "MUTANT-VIRTIO-ALLOW-NESTED-INDIRECT",
+      "mode": "fail_detect",
+      "patch": "patches/m03_virtio_allow_nested_indirect.diff",
+      "patch_cwd": "third_party/vm-virtio",
+      "patch_sha256": "e3b9fe7fdc5a39aa903f839accb4e08bde3b96662b067769b1d53f98c3b59be4",
+      "test_name": "m3_virtio_allow_nested_indirect",
+      "expected_witness_token": "WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT",
+      "expected_tokens": [
+        "WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M3",
+        "--expected-token",
+        "WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT",
+        "--test-name",
+        "m3_virtio_allow_nested_indirect"
+      ]
+    },
+    {
+      "case_id": "M4",
+      "category": "Mutants",
+      "advisory": "MUTANT-SECCOMP-DEFAULT-ALLOW-AND-BUCKET-OVERFLOW",
+      "mode": "fail_detect",
+      "patch": "patches/m04_seccomp_default_allow_and_bucket_overflow.diff",
+      "patch_cwd": ".",
+      "patch_sha256": "e4c505f4811111740481eb99a146ab1c8c958ac1ebc438238098061d23280af1",
+      "test_name": "m4_token_bucket_overflow",
+      "dual_c11_m4": true,
+      "expected_witness_token": "WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M4",
+        "--expected-token",
+        "WITNESS_M4_SECCOMP_AND_BUCKET_OVERFLOW",
+        "--test-name",
+        "m4_token_bucket_overflow",
+        "--dual-c11-m4"
+      ]
+    }
+  ]
+}

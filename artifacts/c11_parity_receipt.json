@@ -1,0 +1,8 @@
+{
+  "schema_version": "firecracker-c11-seccomp-parity-v1",
+  "checked_vectors": 16,
+  "matched_vectors": 16,
+  "mismatches": 0,
+  "kernel_seccomp_install_smoke": true,
+  "passed": true
+}

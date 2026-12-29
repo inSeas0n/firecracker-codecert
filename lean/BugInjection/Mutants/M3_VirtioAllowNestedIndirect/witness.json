@@ -1,0 +1,16 @@
+{
+  "case_id": "M3",
+  "category": "Mutants",
+  "pillar": "P3",
+  "upstream_repo": "https://github.com/rust-vmm/vm-virtio",
+  "target_file": "virtio-queue/src/chain.rs",
+  "patch": "patches/m03_virtio_allow_nested_indirect.diff",
+  "expected_witness_token": "WITNESS_M3_VIRTIO_ALLOW_NESTED_INDIRECT",
+  "lean_disproof": "BugInjection.Mutants.M3_VirtioAllowNestedIndirect.buggy_not_safe",
+  "counterexample": {
+    "queue_size": 16,
+    "is_indirect": true,
+    "indirect_len": 32,
+    "nested_indirect": true
+  }
+}

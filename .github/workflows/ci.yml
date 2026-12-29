@@ -1,0 +1,123 @@
+name: FirecrackerCodeCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+
+jobs:
+  hygiene-lean-rust-and-c11:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust toolchain (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify LF hygiene & SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          if git ls-files -z | xargs -0 grep -lU $'\r'; then
+            echo "CRLF detected in tracked files" >&2
+            exit 1
+          fi
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Install elan & Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4.37.0 & verify Challenge/VerifyAxioms/neg/emitter
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean -DwarningAsError=true -Dwarn.sorry=true Challenge.lean
+          lake env lean -DwarningAsError=true -Dwarn.sorry=true VerifyAxioms.lean
+          lake exe emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_*.lean; do
+            if out=$(lake env lean -DwarningAsError=true -Dwarn.sorry=true "$f" 2>&1); then
+              echo "Negative control unexpectedly passed: $f" >&2
+              exit 1
+            fi
+            echo "$out" | grep -q "is false"
+          done
+
+      - name: Pin 3 read-only upstreams & warm offline Cargo cache
+        run: |
+          set -euo pipefail
+          mkdir -p third_party/vm-memory third_party/vm-virtio third_party/firecracker
+          git -C third_party/vm-memory init
+          git -C third_party/vm-memory remote add origin https://github.com/rust-vmm/vm-memory.git
+          git -C third_party/vm-memory fetch --depth 1 origin 4837300812be77e9071b3cf0abeaa6c8390a6431
+          git -C third_party/vm-memory checkout --detach FETCH_HEAD
+
+          git -C third_party/vm-virtio init
+          git -C third_party/vm-virtio remote add origin https://github.com/rust-vmm/vm-virtio.git
+          git -C third_party/vm-virtio fetch --depth 1 origin 87bf424736548126983c278b0d49a7b061e38b12
+          git -C third_party/vm-virtio checkout --detach FETCH_HEAD
+
+          git -C third_party/firecracker init
+          git -C third_party/firecracker remote add origin https://github.com/firecracker-microvm/firecracker.git
+          git -C third_party/firecracker fetch --depth 1 origin 4c4355622379786165d92128ee3c452cc8362fd1
+          git -C third_party/firecracker checkout --detach FETCH_HEAD
+
+          uv run --no-project python scripts/pin_upstream.py --verify
+          cargo fetch --locked --manifest-path rust_harness/Cargo.toml
+
+      - name: Run Rust parity (112/112), C11 ASan+UBSan parity (16/16) & TempDir Reintro (4/4)
+        run: |
+          set -euo pipefail
+          cargo test --offline --locked --manifest-path rust_harness/Cargo.toml --test golden_vectors_parity -- --test-threads=1
+          cargo test --offline --locked --manifest-path rust_harness/Cargo.toml --test bug_injection_witnesses -- --test-threads=1
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined -o /tmp/fc_seccomp_parity c_seccomp_harness/seccomp_bpf_parity.c
+          ASAN_OPTIONS="detect_leaks=0:abort_on_error=1:halt_on_error=1" UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" /tmp/fc_seccomp_parity artifacts/golden_vectors.json
+          ASAN_OPTIONS="detect_leaks=0:abort_on_error=1:halt_on_error=1" UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" /tmp/fc_seccomp_parity --witness-m4
+          rm -f /tmp/fc_seccomp_parity
+          uv run --no-project python scripts/run_cve_reintro.py
+
+      - name: Run trust_audit, verify_all, ruff & pytest
+        run: |
+          set -euo pipefail
+          uv run --no-project python scripts/trust_audit.py self-test
+          uv run --no-project python scripts/verify_all.py --strict --no-write
+          uv run --no-project --with ruff ruff check --no-cache scripts/ tests/
+          uv run --no-project --with pytest pytest tests/ -v -p no:cacheprovider
+
+  windows-pwsh-smoke:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify trust_audit self-test & ruff on Windows pwsh
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          uv run --no-project python scripts/trust_audit.py self-test
+          uv run --no-project --with ruff ruff check --no-cache scripts/ tests/

@@ -1,0 +1,17 @@
+{
+  "case_id": "M1",
+  "category": "Mutants",
+  "pillar": "P1",
+  "upstream_repo": "https://github.com/rust-vmm/vm-memory",
+  "target_file": "src/address.rs",
+  "patch": "patches/m01_vmmem_wrapping_gpa_add.diff",
+  "expected_witness_token": "WITNESS_M1_VMMEM_WRAPPING_GPA_ADD",
+  "lean_disproof": "BugInjection.Mutants.M1_VmMemWrappingGpaAdd.buggy_not_safe",
+  "counterexample": {
+    "region_base": 0,
+    "region_len": 65536,
+    "addr": 18446744073709551600,
+    "len": 32,
+    "wrapped_end": 16
+  }
+}

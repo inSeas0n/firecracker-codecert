@@ -1,0 +1,17 @@
+# FirecrackerCodeCert — Pure-Init Lean 4.37.0, Safe Rust & Linux C11 Verification of rust-vmm & AWS Firecracker
+> Real-code formal verification and 4/4 BugInjection suite targeting vm-memory@4837300 (0.18.0), vm-virtio@87bf424 (virtio-queue 0.18.0), and firecracker@4c43556 (vmm 0.1.0), natively consuming verbatim ConstellationCore v3.0.0.
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with AWS, Amazon, Firecracker, rust-vmm, OASIS, Google LLC, Google DeepMind, or Alphabet Inc.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 30 positive modules (29 project + 1 vendored `ConstellationCoreSingle.lean` v3.0.0, 79/79 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 59 audited project public theorems (42 `[]`, 17 `[propext]`, 0 Classical.choice, 0 Quot.sound); 8 `ConstellationCore` pillars consumed (`36` refs, `0` duplicate candidates)
+- Palomar `lean/Challenge.lean`: 44 `example`s, 44 `#guard_msgs` pins (29 `[]`, 15 `[propext]`); 5/5 kernels `KERNEL_PARANOID` + Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled)
+- Dual-engine C3/A Diffo parity: 128/128 vectors (64 accept / 64 reject, 32 per pillar): 112/112 `#![forbid(unsafe_code)]` Rust (`r = 1.0`, 0 `unsafe`) + 16/16 Linux C11 GCC 13.3 ASan+UBSan (`kernel_seccomp_install_smoke = true`)
+- `BugInjection/` & TempDir Reintro: 4/4 disproved (`0 sorry`) & 4/4 `PASS_BUG_CAUGHT` (`M1`-`M4`, `live_repo_unchanged = true`, Base64-Tar WSL2 transport `0 WinError 32`)
+- Anti-Goodhart Dual TCB (43 files): Tier-1 102 LOC (`1.5982% <= 5.00%` of 6,382 project LOC; transitive 2.3034%) + Tier-2 808 + Proofs 1,871 + Host 3,601 = 6,382; + 22,500 vendor excluded = 28,882 full (`0.3532%`)
+- Controls & audit: 6/6 lowercase `lean/neg/neg_01..06_*.lean` fail (`rc = 1`); 26/26 `trust_audit` self-tests; 10/10 live guards (`23` pinned files, `0` unpatched defects)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/FirecrackerCodeCert/Spec/SecuritySpec.lean`: Palomar pins (44 examples, 44 pins) & 102-LOC Tier-1 spec (`P1`-`P5`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / execution-surface assumptions
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic `--strict` verifier, Palomar v0.4 metadata & disclosure policy

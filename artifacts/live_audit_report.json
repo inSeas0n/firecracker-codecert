@@ -1,0 +1,74 @@
+{
+  "schema_version": "firecracker-live-audit-v1",
+  "repo_root": "firecracker-codecert",
+  "checks_total": 10,
+  "checks_passed": 10,
+  "unpatched_findings": 0,
+  "auto_embargo_latched": false,
+  "mutants_caught_verified": true,
+  "missing_files": [],
+  "passed": true,
+  "checks": [
+    {
+      "id": "S01_VMMEM_CHECKED_ADD",
+      "pillar": "P1",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S02_VMMEM_REGION_OVERFLOW",
+      "pillar": "P1",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S03_VMMEM_OVERLAP_REJECT",
+      "pillar": "P1",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S04_VIRTIO_CHAIN_TTL",
+      "pillar": "P2",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S05_VIRTIO_INDIRECT_NON_NESTED",
+      "pillar": "P3",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S06_VIRTIO_AVAIL_WRAP_AND_POW2",
+      "pillar": "P3",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S07_FIRECRACKER_TOKEN_BUCKET_CLAMP",
+      "pillar": "P4",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S08_FIRECRACKER_SECCOMP_LIMITS",
+      "pillar": "P4",
+      "passed": true,
+      "reason": "ok"
+    },
+    {
+      "id": "S09_FIRECRACKER_SECCOMP_JSON_FAIL_CLOSED",
+      "pillar": "P4",
+      "passed": true,
+      "threads_checked": 4,
+      "reason": "ok"
+    },
+    {
+      "id": "S10_C11_SECCOMP_BPF_KILL_FALLBACK",
+      "pillar": "P4",
+      "passed": true,
+      "reason": "ok"
+    }
+  ]
+}

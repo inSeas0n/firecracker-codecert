@@ -1,0 +1,11 @@
+--- a/src/address.rs
++++ b/src/address.rs
+@@ -158,7 +158,7 @@ macro_rules! impl_address_ops {
+             }
+ 
+             fn checked_add(&self, other: $V) -> Option<$T> {
+-                self.0.checked_add(other).map($T)
++                Some($T(self.0.wrapping_add(other)))
+             }
+ 
+             fn overflowing_add(&self, other: $V) -> ($T, bool) {

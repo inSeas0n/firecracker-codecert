@@ -1,0 +1,13 @@
+--- a/virtio-queue/src/chain.rs
++++ b/virtio-queue/src/chain.rs
+@@ -108,9 +108,7 @@ impl<M> DescriptorChain<M>
+         // Check the VIRTQ_DESC_F_INDIRECT flag (i.e., is_indirect) is not set inside
+         // an indirect descriptor.
+         // (see VIRTIO Spec, Section 2.6.5.3.1 Driver Requirements: Indirect Descriptors)
+-        if self.is_indirect {
+-            return Err(Error::InvalidIndirectDescriptor);
+-        }
++        let _ = self.is_indirect;
+ 
+         // Alignment requirements for vring elements start from virtio 1.0,
+         // but this is not necessary for address of indirect descriptor.

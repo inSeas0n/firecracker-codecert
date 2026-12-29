@@ -1,0 +1,405 @@
+{
+  "schema_version": "anti-goodhart-dual-tcb-v1",
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_cap_pct": 5.0,
+  "ok": true,
+  "tier1_spec_loc": 102,
+  "project_owned_loc": 6382,
+  "full_repo_loc": 28882,
+  "verified_lean_loc": 2679,
+  "tier2_model_loc": 808,
+  "disjoint_proof_lean_loc": 1871,
+  "beta_audit": 0.015982,
+  "four_strata_project_owned": {
+    "stratum1_tier1_security_spec_loc": 102,
+    "stratum2_tier2_models_loc": 808,
+    "stratum3_disjoint_proofs_loc": 1871,
+    "stratum4_safe_host_code_loc": 3601,
+    "project_owned_total_loc": 6382,
+    "tier1_pct_project_owned": 1.5982,
+    "transitive_tier1_closure_modules": [
+      "FirecrackerCodeCert.Spec.SecuritySpec",
+      "FirecrackerCodeCert.Spec.Types"
+    ],
+    "transitive_tier1_closure_loc": 147,
+    "transitive_tier1_pct_project_owned": 2.3034,
+    "partition_sum_exact": true
+  },
+  "five_strata_repo_sum": {
+    "stratum5_vendored_canon_loc": 22500,
+    "five_strata_total_loc": 28882,
+    "tier1_pct_five_strata": 0.3532
+  },
+  "security_scans": {
+    "lean_holes_found": {},
+    "rust_unsafe_found": {},
+    "rust_missing_forbid_unsafe": [],
+    "c_forbidden_calls_found": {},
+    "python_forbidden_calls_found": {}
+  },
+  "files_by_stratum": {
+    "stratum1_tier1_security_spec": 1,
+    "stratum2_tier2_models": 6,
+    "stratum3_disjoint_proofs": 22,
+    "stratum4_safe_host_code": 13,
+    "stratum5_vendored_canon": 1
+  },
+  "strata": {
+    "stratum1_tier1_security_spec": [
+      {
+        "path": "lean/FirecrackerCodeCert/Spec/SecuritySpec.lean",
+        "loc": 102
+      }
+    ],
+    "stratum2_tier2_models": [
+      {
+        "path": "lean/FirecrackerCodeCert/Spec/GuestMemory.lean",
+        "loc": 79
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Spec/SeccompRateLimiter.lean",
+        "loc": 134
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Spec/Types.lean",
+        "loc": 45
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Spec/VectorSchema.lean",
+        "loc": 372
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Spec/VirtioChain.lean",
+        "loc": 107
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Spec/VirtioIndirectWrap.lean",
+        "loc": 71
+      }
+    ],
+    "stratum3_disjoint_proofs": [
+      {
+        "path": "lean/Challenge.lean",
+        "loc": 291
+      },
+      {
+        "path": "lean/EmitGoldenVectors.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/FirecrackerCodeCert.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/VerifyAxioms.lean",
+        "loc": 119
+      },
+      {
+        "path": "lean/BugInjection/All.lean",
+        "loc": 42
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M1_VmMemWrappingGpaAdd/Disproof.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M1_VmMemWrappingGpaAdd/NonVacuity.lean",
+        "loc": 20
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M1_VmMemWrappingGpaAdd/Witness.lean",
+        "loc": 26
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M2_VirtioDropChainTtlCycle/Disproof.lean",
+        "loc": 8
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M2_VirtioDropChainTtlCycle/NonVacuity.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M2_VirtioDropChainTtlCycle/Witness.lean",
+        "loc": 30
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M3_VirtioAllowNestedIndirect/Disproof.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M3_VirtioAllowNestedIndirect/NonVacuity.lean",
+        "loc": 26
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M3_VirtioAllowNestedIndirect/Witness.lean",
+        "loc": 36
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M4_SeccompDefaultAllowAndBucketOverflow/Disproof.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M4_SeccompDefaultAllowAndBucketOverflow/NonVacuity.lean",
+        "loc": 39
+      },
+      {
+        "path": "lean/BugInjection/Mutants/M4_SeccompDefaultAllowAndBucketOverflow/Witness.lean",
+        "loc": 52
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Proofs/Compositional.lean",
+        "loc": 110
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Proofs/GuestMemoryProofs.lean",
+        "loc": 239
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Proofs/SeccompRateLimiterProofs.lean",
+        "loc": 311
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Proofs/VirtioChainProofs.lean",
+        "loc": 268
+      },
+      {
+        "path": "lean/FirecrackerCodeCert/Proofs/VirtioIndirectWrapProofs.lean",
+        "loc": 186
+      }
+    ],
+    "stratum4_safe_host_code": [
+      {
+        "path": "c_seccomp_harness/seccomp_bpf_parity.c",
+        "loc": 388
+      },
+      {
+        "path": "rust_harness/build.rs",
+        "loc": 77
+      },
+      {
+        "path": "rust_harness/src/lib.rs",
+        "loc": 211
+      },
+      {
+        "path": "rust_harness/tests/bug_injection_witnesses.rs",
+        "loc": 110
+      },
+      {
+        "path": "rust_harness/tests/golden_vectors_parity.rs",
+        "loc": 287
+      },
+      {
+        "path": "scripts/audit_live_firecracker.py",
+        "loc": 184
+      },
+      {
+        "path": "scripts/build_comparator.py",
+        "loc": 104
+      },
+      {
+        "path": "scripts/pin_upstream.py",
+        "loc": 171
+      },
+      {
+        "path": "scripts/run_cve_reintro.py",
+        "loc": 516
+      },
+      {
+        "path": "scripts/trust_audit.py",
+        "loc": 770
+      },
+      {
+        "path": "scripts/verify_all.py",
+        "loc": 391
+      },
+      {
+        "path": "tests/test_diffo_golden_parity.py",
+        "loc": 150
+      },
+      {
+        "path": "tests/test_firecracker_codecert.py",
+        "loc": 242
+      }
+    ],
+    "stratum5_vendored_canon": [
+      {
+        "path": "lean/Vendor/ConstellationCoreSingle.lean",
+        "loc": 22500
+      }
+    ]
+  },
+  "per_file": {
+    "c_seccomp_harness/seccomp_bpf_parity.c": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 388
+    },
+    "lean/Challenge.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 291
+    },
+    "lean/EmitGoldenVectors.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 12
+    },
+    "lean/FirecrackerCodeCert.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 14
+    },
+    "lean/VerifyAxioms.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 119
+    },
+    "lean/BugInjection/All.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 42
+    },
+    "lean/BugInjection/Mutants/M1_VmMemWrappingGpaAdd/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 9
+    },
+    "lean/BugInjection/Mutants/M1_VmMemWrappingGpaAdd/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 20
+    },
+    "lean/BugInjection/Mutants/M1_VmMemWrappingGpaAdd/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 26
+    },
+    "lean/BugInjection/Mutants/M2_VirtioDropChainTtlCycle/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 8
+    },
+    "lean/BugInjection/Mutants/M2_VirtioDropChainTtlCycle/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 15
+    },
+    "lean/BugInjection/Mutants/M2_VirtioDropChainTtlCycle/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 30
+    },
+    "lean/BugInjection/Mutants/M3_VirtioAllowNestedIndirect/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 9
+    },
+    "lean/BugInjection/Mutants/M3_VirtioAllowNestedIndirect/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 26
+    },
+    "lean/BugInjection/Mutants/M3_VirtioAllowNestedIndirect/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 36
+    },
+    "lean/BugInjection/Mutants/M4_SeccompDefaultAllowAndBucketOverflow/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 9
+    },
+    "lean/BugInjection/Mutants/M4_SeccompDefaultAllowAndBucketOverflow/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 39
+    },
+    "lean/BugInjection/Mutants/M4_SeccompDefaultAllowAndBucketOverflow/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 52
+    },
+    "lean/FirecrackerCodeCert/Proofs/Compositional.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 110
+    },
+    "lean/FirecrackerCodeCert/Proofs/GuestMemoryProofs.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 239
+    },
+    "lean/FirecrackerCodeCert/Proofs/SeccompRateLimiterProofs.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 311
+    },
+    "lean/FirecrackerCodeCert/Proofs/VirtioChainProofs.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 268
+    },
+    "lean/FirecrackerCodeCert/Proofs/VirtioIndirectWrapProofs.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "loc": 186
+    },
+    "lean/FirecrackerCodeCert/Spec/GuestMemory.lean": {
+      "stratum": "stratum2_tier2_models",
+      "loc": 79
+    },
+    "lean/FirecrackerCodeCert/Spec/SeccompRateLimiter.lean": {
+      "stratum": "stratum2_tier2_models",
+      "loc": 134
+    },
+    "lean/FirecrackerCodeCert/Spec/SecuritySpec.lean": {
+      "stratum": "stratum1_tier1_security_spec",
+      "loc": 102
+    },
+    "lean/FirecrackerCodeCert/Spec/Types.lean": {
+      "stratum": "stratum2_tier2_models",
+      "loc": 45
+    },
+    "lean/FirecrackerCodeCert/Spec/VectorSchema.lean": {
+      "stratum": "stratum2_tier2_models",
+      "loc": 372
+    },
+    "lean/FirecrackerCodeCert/Spec/VirtioChain.lean": {
+      "stratum": "stratum2_tier2_models",
+      "loc": 107
+    },
+    "lean/FirecrackerCodeCert/Spec/VirtioIndirectWrap.lean": {
+      "stratum": "stratum2_tier2_models",
+      "loc": 71
+    },
+    "lean/Vendor/ConstellationCoreSingle.lean": {
+      "stratum": "stratum5_vendored_canon",
+      "loc": 22500
+    },
+    "rust_harness/build.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 77
+    },
+    "rust_harness/src/lib.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 211
+    },
+    "rust_harness/tests/bug_injection_witnesses.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 110
+    },
+    "rust_harness/tests/golden_vectors_parity.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 287
+    },
+    "scripts/audit_live_firecracker.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 184
+    },
+    "scripts/build_comparator.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 104
+    },
+    "scripts/pin_upstream.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 171
+    },
+    "scripts/run_cve_reintro.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 516
+    },
+    "scripts/trust_audit.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 770
+    },
+    "scripts/verify_all.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 391
+    },
+    "tests/test_diffo_golden_parity.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 150
+    },
+    "tests/test_firecracker_codecert.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 242
+    }
+  }
+}

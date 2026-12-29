@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "upstreams": [
+    {
+      "name": "vm-memory",
+      "upstream_repo": "https://github.com/rust-vmm/vm-memory",
+      "commit_sha": "4837300812be77e9071b3cf0abeaa6c8390a6431",
+      "crate_version": "0.18.0",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs",
+        "src/address.rs",
+        "src/guest_memory.rs",
+        "src/region.rs",
+        "src/mmap/mod.rs",
+        "src/mmap/windows.rs",
+        "src/mmap/unix.rs"
+      ],
+      "file_sha256": {
+        "Cargo.toml": "85b5b67087171442104694b9304c9384de5f3df9756c4060b3233e898787c7b1",
+        "src/lib.rs": "97a541cad1428f5f5f3d5dfc41d15e0d6a6d41e7ff210f11c20c7ddbf0685f13",
+        "src/address.rs": "d3fa67ddbc1e38418d3a8450f8844745bfa59ed36a5c6574232b3c7e883166de",
+        "src/guest_memory.rs": "b1d41715521343913e6d07c58a4fa0201cda19801017b41c85f66a5335973f14",
+        "src/region.rs": "cd0d58fe916bd98956968c96556c5a0f97749978bbb8acdec5546d8453f3b640",
+        "src/mmap/mod.rs": "70d262b164f51283ba24ef589444f3521828671a52acc3152101e26e4cf64d83",
+        "src/mmap/windows.rs": "d686ecd971440d08d2df27c8fc91d470df4eb8673c095b69716b0eb3fc81b320",
+        "src/mmap/unix.rs": "9cf3eb64aec088d5ad24bfb627c7511825678b94e5cfd953e1a6626a4cb8fde3"
+      }
+    },
+    {
+      "name": "vm-virtio",
+      "upstream_repo": "https://github.com/rust-vmm/vm-virtio",
+      "commit_sha": "87bf424736548126983c278b0d49a7b061e38b12",
+      "crate_version": "virtio-queue 0.18.0",
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "files": [
+        "Cargo.toml",
+        "virtio-queue/Cargo.toml",
+        "virtio-queue/src/lib.rs",
+        "virtio-queue/src/defs.rs",
+        "virtio-queue/src/chain.rs",
+        "virtio-queue/src/queue.rs",
+        "virtio-queue/src/desc/split.rs"
+      ],
+      "file_sha256": {
+        "Cargo.toml": "26c2dbaf273786a68b0e3696307e5af6d0f34fa4ff3d98c2cb475fa76978702d",
+        "virtio-queue/Cargo.toml": "95c87d36a124d0e6b653a0d9c50ea5f887e7151bbd724681582afed2f93e93bf",
+        "virtio-queue/src/lib.rs": "a63248c80921259bea5cdf48b1fd1f9f1854b9a6ce6da3b1dc4d70ea6ec3745c",
+        "virtio-queue/src/defs.rs": "b7f4d43b35b34b8a3d5765fc10e845bd01b652afb162fb4af6c8b9e668176d04",
+        "virtio-queue/src/chain.rs": "8d03bf90f10568522901795dc9518c2bd00f583b0f5f56a1555ba102498c0ae4",
+        "virtio-queue/src/queue.rs": "379922cc9aaefd6368708c06e905d071d4862ed4993aef73ea1d3ce0551b4e49",
+        "virtio-queue/src/desc/split.rs": "302f29f62a89dbf0e4d6d38524c58feb10f0bd5bf541585ef2c1ebbd9b229ec4"
+      }
+    },
+    {
+      "name": "firecracker",
+      "upstream_repo": "https://github.com/firecracker-microvm/firecracker",
+      "commit_sha": "4c4355622379786165d92128ee3c452cc8362fd1",
+      "crate_version": "vmm 0.1.0",
+      "license": "Apache-2.0",
+      "files": [
+        "Cargo.toml",
+        "src/vmm/Cargo.toml",
+        "src/vmm/src/rate_limiter/mod.rs",
+        "src/vmm/src/seccomp.rs",
+        "src/seccompiler/Cargo.toml",
+        "src/seccompiler/src/lib.rs",
+        "src/seccompiler/src/types.rs",
+        "resources/seccomp/x86_64-unknown-linux-musl.json"
+      ],
+      "file_sha256": {
+        "Cargo.toml": "571d748eacdef684b2e05630acdfa551afc1aea00eb63d4d2405a66b89aff838",
+        "src/vmm/Cargo.toml": "4fabe9533b79cabdbfb12694803ac78e71c243d3147a226bc958498aa8609330",
+        "src/vmm/src/rate_limiter/mod.rs": "e1f3152549c2190770cbfcbbeaf0462697fed916a66d86ab2ab79a5b416a617d",
+        "src/vmm/src/seccomp.rs": "8482ab8619bcdd3ed708f059a6897c365979f056f8718b2bdfc1269a333256e3",
+        "src/seccompiler/Cargo.toml": "18ae328c5cce252cb8837a890b2c9c449f9573872d262cfcdbb986c20d8dc8bf",
+        "src/seccompiler/src/lib.rs": "be4ed19f790be8eb1e19bcb127e811f58ab2ebb189c39f5ab0b72f8cbb34faf6",
+        "src/seccompiler/src/types.rs": "6129fe45811e7bc5c8fff28c421bd554000f29043181850c11b38625389c96d2",
+        "resources/seccomp/x86_64-unknown-linux-musl.json": "a49c1de53bd2c720ebfd03482d4c29ee709d665680d40569bb7a38e9431e684e"
+      }
+    }
+  ],
+  "files": [
+    "vm-memory/Cargo.toml",
+    "vm-memory/src/lib.rs",
+    "vm-memory/src/address.rs",
+    "vm-memory/src/guest_memory.rs",
+    "vm-memory/src/region.rs",
+    "vm-memory/src/mmap/mod.rs",
+    "vm-memory/src/mmap/windows.rs",
+    "vm-memory/src/mmap/unix.rs",
+    "vm-virtio/Cargo.toml",
+    "vm-virtio/virtio-queue/Cargo.toml",
+    "vm-virtio/virtio-queue/src/lib.rs",
+    "vm-virtio/virtio-queue/src/defs.rs",
+    "vm-virtio/virtio-queue/src/chain.rs",
+    "vm-virtio/virtio-queue/src/queue.rs",
+    "vm-virtio/virtio-queue/src/desc/split.rs",
+    "firecracker/Cargo.toml",
+    "firecracker/src/vmm/Cargo.toml",
+    "firecracker/src/vmm/src/rate_limiter/mod.rs",
+    "firecracker/src/vmm/src/seccomp.rs",
+    "firecracker/src/seccompiler/Cargo.toml",
+    "firecracker/src/seccompiler/src/lib.rs",
+    "firecracker/src/seccompiler/src/types.rs",
+    "firecracker/resources/seccomp/x86_64-unknown-linux-musl.json"
+  ],
+  "file_sha256": {
+    "vm-memory/Cargo.toml": "85b5b67087171442104694b9304c9384de5f3df9756c4060b3233e898787c7b1",
+    "vm-memory/src/lib.rs": "97a541cad1428f5f5f3d5dfc41d15e0d6a6d41e7ff210f11c20c7ddbf0685f13",
+    "vm-memory/src/address.rs": "d3fa67ddbc1e38418d3a8450f8844745bfa59ed36a5c6574232b3c7e883166de",
+    "vm-memory/src/guest_memory.rs": "b1d41715521343913e6d07c58a4fa0201cda19801017b41c85f66a5335973f14",
+    "vm-memory/src/region.rs": "cd0d58fe916bd98956968c96556c5a0f97749978bbb8acdec5546d8453f3b640",
+    "vm-memory/src/mmap/mod.rs": "70d262b164f51283ba24ef589444f3521828671a52acc3152101e26e4cf64d83",
+    "vm-memory/src/mmap/windows.rs": "d686ecd971440d08d2df27c8fc91d470df4eb8673c095b69716b0eb3fc81b320",
+    "vm-memory/src/mmap/unix.rs": "9cf3eb64aec088d5ad24bfb627c7511825678b94e5cfd953e1a6626a4cb8fde3",
+    "vm-virtio/Cargo.toml": "26c2dbaf273786a68b0e3696307e5af6d0f34fa4ff3d98c2cb475fa76978702d",
+    "vm-virtio/virtio-queue/Cargo.toml": "95c87d36a124d0e6b653a0d9c50ea5f887e7151bbd724681582afed2f93e93bf",
+    "vm-virtio/virtio-queue/src/lib.rs": "a63248c80921259bea5cdf48b1fd1f9f1854b9a6ce6da3b1dc4d70ea6ec3745c",
+    "vm-virtio/virtio-queue/src/defs.rs": "b7f4d43b35b34b8a3d5765fc10e845bd01b652afb162fb4af6c8b9e668176d04",
+    "vm-virtio/virtio-queue/src/chain.rs": "8d03bf90f10568522901795dc9518c2bd00f583b0f5f56a1555ba102498c0ae4",
+    "vm-virtio/virtio-queue/src/queue.rs": "379922cc9aaefd6368708c06e905d071d4862ed4993aef73ea1d3ce0551b4e49",
+    "vm-virtio/virtio-queue/src/desc/split.rs": "302f29f62a89dbf0e4d6d38524c58feb10f0bd5bf541585ef2c1ebbd9b229ec4",
+    "firecracker/Cargo.toml": "571d748eacdef684b2e05630acdfa551afc1aea00eb63d4d2405a66b89aff838",
+    "firecracker/src/vmm/Cargo.toml": "4fabe9533b79cabdbfb12694803ac78e71c243d3147a226bc958498aa8609330",
+    "firecracker/src/vmm/src/rate_limiter/mod.rs": "e1f3152549c2190770cbfcbbeaf0462697fed916a66d86ab2ab79a5b416a617d",
+    "firecracker/src/vmm/src/seccomp.rs": "8482ab8619bcdd3ed708f059a6897c365979f056f8718b2bdfc1269a333256e3",
+    "firecracker/src/seccompiler/Cargo.toml": "18ae328c5cce252cb8837a890b2c9c449f9573872d262cfcdbb986c20d8dc8bf",
+    "firecracker/src/seccompiler/src/lib.rs": "be4ed19f790be8eb1e19bcb127e811f58ab2ebb189c39f5ab0b72f8cbb34faf6",
+    "firecracker/src/seccompiler/src/types.rs": "6129fe45811e7bc5c8fff28c421bd554000f29043181850c11b38625389c96d2",
+    "firecracker/resources/seccomp/x86_64-unknown-linux-musl.json": "a49c1de53bd2c720ebfd03482d4c29ee709d665680d40569bb7a38e9431e684e"
+  }
+}
