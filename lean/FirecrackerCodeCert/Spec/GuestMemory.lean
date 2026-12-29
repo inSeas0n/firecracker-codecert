@@ -55,16 +55,19 @@ def evalGuestRange (req : GuestRangeReq) : Option GuestRangeOut :=
         match decide (req.regionBase ≤ req.addr) with
         | false => none
         | true =>
-          match decide (accessEnd ≤ regionEnd) with
+          match decide (req.addr < regionEnd) with
           | false => none
           | true =>
-            some {
-              regionBase := req.regionBase
-              regionLen := req.regionLen
-              addr := req.addr
-              len := req.len
-              relOffset := req.addr - req.regionBase
-            }
+            match decide (accessEnd ≤ regionEnd) with
+            | false => none
+            | true =>
+              some {
+                regionBase := req.regionBase
+                regionLen := req.regionLen
+                addr := req.addr
+                len := req.len
+                relOffset := req.addr - req.regionBase
+              }
 
 /-- Boolean acceptance wrapper for `evalGuestRange` (used in Diffo golden vectors). -/
 def evalGuestRangeOk (req : GuestRangeReq) : Bool :=

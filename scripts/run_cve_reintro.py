@@ -3,7 +3,7 @@
 
 Eliminates Windows `[WinError 32]` TempDir handle locks by transporting C11 seccomp-BPF
 sources into WSL2 Ubuntu `/tmp` strictly via in-memory Base64-encoded tar piped over
-`wsl -d Ubuntu -- bash -s` (zero `/mnt/c/.../Temp/...` 9P directory mounts).
+`wsl -d Ubuntu -- bash -s` (zero Windows-mounted 9P temporary directory locks).
 """
 
 from __future__ import annotations

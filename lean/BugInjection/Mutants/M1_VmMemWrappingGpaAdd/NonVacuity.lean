@@ -19,7 +19,7 @@ theorem clean_safe_all (req : GuestRangeReq) : m1CleanSafe req = true := by
   | none => rfl
   | some o =>
     have hs := (evalGuestRange_safe req).1 o ho
-    exact decide_eq_true ⟨hs.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.1⟩
+    exact decide_eq_true ⟨hs.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.2.1⟩
 
 private theorem witness_clean_safe : m1CleanSafe witnessM1 = true := by decide
 private theorem witness_buggy_unsafe : m1BuggySafe witnessM1 = false := by decide

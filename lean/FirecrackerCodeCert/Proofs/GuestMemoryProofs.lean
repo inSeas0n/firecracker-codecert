@@ -98,16 +98,22 @@ theorem evalGuestRange_safe (req : GuestRangeReq) :
           | true =>
             rw [hge] at ho; dsimp only at ho
             have hba : req.regionBase ≤ req.addr := of_decide_eq_true hge
-            cases hle : decide (accessEnd ≤ regionEnd) with
-            | false => rw [hle] at ho; cases ho
+            cases halt : decide (req.addr < regionEnd) with
+            | false => rw [halt] at ho; cases ho
             | true =>
-              rw [hle] at ho; dsimp only at ho
-              have hend0 : accessEnd ≤ regionEnd := of_decide_eq_true hle
-              rw [haeEq, hreEq] at hend0
-              cases ho
-              exact ⟨rfl, rfl, rfl, rfl, hrpos, hreLt, haeLt, hba, hend0, rfl,
-                     rel_offset_window_sound _ _ _ _ hba hend0⟩
-  · intro ⟨hrpos, hreLt, haeLt, hba, hend⟩
+              rw [halt] at ho; dsimp only at ho
+              have hlt0 : req.addr < regionEnd := of_decide_eq_true halt
+              rw [hreEq] at hlt0
+              cases hle : decide (accessEnd ≤ regionEnd) with
+              | false => rw [hle] at ho; cases ho
+              | true =>
+                rw [hle] at ho; dsimp only at ho
+                have hend0 : accessEnd ≤ regionEnd := of_decide_eq_true hle
+                rw [haeEq, hreEq] at hend0
+                cases ho
+                exact ⟨rfl, rfl, rfl, rfl, hrpos, hreLt, haeLt, hba, hlt0, hend0, rfl,
+                       rel_offset_window_sound _ _ _ _ hba hend0⟩
+  · intro ⟨hrpos, hreLt, haeLt, hba, halt, hend⟩
     unfold evalGuestRange
     have h1 : decide (0 < req.regionLen) = true := decide_eq_true hrpos
     have h2 : checkedAddU64 req.regionBase req.regionLen = some (req.regionBase + req.regionLen) :=
@@ -115,12 +121,14 @@ theorem evalGuestRange_safe (req : GuestRangeReq) :
     have h3 : checkedAddU64 req.addr req.len = some (req.addr + req.len) :=
       (checkedAddU64_eq_some_iff _ _ _).mpr ⟨haeLt, rfl⟩
     have h4 : decide (req.regionBase ≤ req.addr) = true := decide_eq_true hba
+    have h4b : decide (req.addr < req.regionBase + req.regionLen) = true := decide_eq_true halt
     have h5 : decide (req.addr + req.len ≤ req.regionBase + req.regionLen) = true :=
       decide_eq_true hend
     rw [h1]; dsimp only
     rw [h2]; dsimp only
     rw [h3]; dsimp only
     rw [h4]; dsimp only
+    rw [h4b]; dsimp only
     rw [h5]; dsimp only
     exact ⟨_, rfl⟩
   · intro hbad
@@ -158,16 +166,28 @@ theorem evalGuestRange_safe (req : GuestRangeReq) :
                   have hf : decide (req.regionBase ≤ req.addr) = false :=
                     decide_eq_false (Nat.not_le_of_gt hlt)
                   rw [hf]
-                | inr hgt =>
+                | inr hrest4 =>
                   cases hge : decide (req.regionBase ≤ req.addr) with
                   | false => rfl
                   | true =>
                     dsimp only
-                    have hgt' : regionEnd < accessEnd := by
-                      rw [hreEq, haeEq]; exact hgt
-                    have hf : decide (accessEnd ≤ regionEnd) = false :=
-                      decide_eq_false (Nat.not_le_of_gt hgt')
-                    rw [hf]
+                    cases hrest4 with
+                    | inl hage =>
+                      have hage' : regionEnd ≤ req.addr := by
+                        rw [hreEq]; exact hage
+                      have hf : decide (req.addr < regionEnd) = false :=
+                        decide_eq_false (Nat.not_lt_of_ge hage')
+                      rw [hf]
+                    | inr hgt =>
+                      cases halt : decide (req.addr < regionEnd) with
+                      | false => rfl
+                      | true =>
+                        dsimp only
+                        have hgt' : regionEnd < accessEnd := by
+                          rw [hreEq, haeEq]; exact hgt
+                        have hf : decide (accessEnd ≤ regionEnd) = false :=
+                          decide_eq_false (Nat.not_le_of_gt hgt')
+                        rw [hf]
 
 /-- Disjoint non-overlapping sorted regions satisfy `ConstellationCore.MemLayout.spansDisjoint`. -/
 theorem checkTwoRegionsDisjoint_sound (b1 l1 b2 l2 : Nat)
@@ -235,7 +255,7 @@ theorem guestMemObsSys_all_reachable_safe (base len : Nat) :
           have hlEq : o.regionLen = st.core.regionLen := hspec.2.1
           have hle : o.addr + o.len ≤ st.core.regionBase + st.core.regionLen := by
             rw [← hbEq, ← hlEq]
-            exact hspec.2.2.2.2.2.2.2.2.1
+            exact hspec.2.2.2.2.2.2.2.2.2.1
           exact decide_eq_false (Nat.not_lt_of_ge hle)
         have hoob' : (st.core.outOfBounds || decide (U64_MOD ≤ o.addr + o.len) ||
             decide (st.core.regionBase + st.core.regionLen < o.addr + o.len)) = false := by

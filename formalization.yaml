@@ -25,8 +25,8 @@ project:
     16/16 Linux GCC 13.3 ASan+UBSan C11 with live `PR_SET_SECCOMP` kernel smoke), catches 4/4
     isolated `TemporaryDirectory()` isolation mutants (`M1`-`M4`, `live_repo_unchanged = true`,
     `0` unpatched live upstream defects), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary
-    of 1.5982% (102 / 6,382 project-owned LOC; transitive closure 2.3034%; excluding 22,500 LOC
-    vendored canon; 28,882 full-repo LOC, 0.3532%). Independently replayed across 5/5 Lean 4
+    of 1.7430% (113 / 6,483 project-owned LOC; transitive closure 2.4371%; excluding 22,500 LOC
+    vendored canon; 28,983 full-repo LOC, 0.3899%). Independently replayed across 5/5 Lean 4
     kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
   authors:
     - "Jordan D. Endres"

@@ -29,13 +29,16 @@ def GuestAddrWrapFreeContainment
     o.regionBase + o.regionLen < U64_MOD ∧
     o.addr + o.len < U64_MOD ∧
     o.regionBase ≤ o.addr ∧
+    o.addr < o.regionBase + o.regionLen ∧
     o.addr + o.len ≤ o.regionBase + o.regionLen ∧
     o.relOffset = o.addr - o.regionBase ∧
     noOverflowWindow o.relOffset o.len o.regionLen) ∧
   ((0 < regionLen ∧ regionBase + regionLen < U64_MOD ∧ addr + len < U64_MOD ∧
-    regionBase ≤ addr ∧ addr + len ≤ regionBase + regionLen) → ∃ o, out = some o) ∧
+    regionBase ≤ addr ∧ addr < regionBase + regionLen ∧ addr + len ≤ regionBase + regionLen) →
+    ∃ o, out = some o) ∧
   ((regionLen = 0 ∨ U64_MOD ≤ regionBase + regionLen ∨ U64_MOD ≤ addr + len ∨
-    addr < regionBase ∨ regionBase + regionLen < addr + len) → out = none)
+    addr < regionBase ∨ regionBase + regionLen ≤ addr ∨ regionBase + regionLen < addr + len) →
+    out = none)
 
 /-- P2: `virtio-queue` split-ring descriptor chain acyclicity and `queue_size` TTL bound
     plus VirtIO 1.2 §2.7.5.2 `totalBytes < 2^32` accumulation bound. -/
@@ -43,6 +46,10 @@ def VirtioDescChainAcyclicBounded
     (queueSize headIdx stepsTaken totalBytes : Nat)
     (terminatedAcyclic : Bool) (out : Option DescChainOut) : Prop :=
   (∀ o, out = some o →
+    o.queueSize = queueSize ∧
+    o.headIdx = headIdx ∧
+    o.stepsTaken = stepsTaken ∧
+    o.totalBytes = totalBytes ∧
     0 < o.queueSize ∧
     o.queueSize ≤ VIRTIO_MAX_QUEUE_SIZE ∧
     o.headIdx < o.queueSize ∧
@@ -63,6 +70,10 @@ def VirtioIndirectNonNestedAndWrapSafe
     (queueSize availIdx nextAvail indirectLen : Nat)
     (isIndirect nestedIndirect : Bool) (out : Option IndirectWrapOut) : Prop :=
   (∀ o, out = some o →
+    o.queueSize = queueSize ∧
+    o.isIndirect = isIndirect ∧
+    o.indirectLen = indirectLen ∧
+    o.nestedIndirect = nestedIndirect ∧
     0 < o.queueSize ∧
     o.queueSize ≤ VIRTIO_MAX_QUEUE_SIZE ∧
     o.pendingCount = (availIdx % U16_MOD + U16_MOD - nextAvail % U16_MOD) % U16_MOD ∧

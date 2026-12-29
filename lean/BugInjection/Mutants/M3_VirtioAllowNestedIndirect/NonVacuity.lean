@@ -23,7 +23,7 @@ theorem clean_safe_all (req : IndirectWrapReq) : m3CleanSafe req = true := by
     cases his : o.isIndirect with
     | false => rfl
     | true =>
-      have hnest := (hs.2.2.2.2 his).2.2.2.2
+      have hnest := (hs.2.2.2.2.2.2.2.2 his).2.2.2.2
       rw [hnest]
       rfl
 

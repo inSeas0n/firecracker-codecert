@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day-0 ESC-02 & ESC-10 Hardened Dual-TCB Trust-Boundary Auditor for FirecrackerCodeCert.
+"""Hardened Dual-TCB Trust-Boundary Auditor for FirecrackerCodeCert.
 
 Implements:
 - Anti-Goodhart Dual-TCB accounting (`anti_goodhart_vendor_excluded = True`, Tier-1
@@ -14,8 +14,9 @@ Implements:
   raw strings, backtick Name literals, primed identifiers `s'`, nested `/- ... -/`, and holes.
 - String-, raw-string-, and char-literal-aware multiline `re.DOTALL` Rust scanner enforcing
   `#![forbid(unsafe_code)]`.
-- String- and char-literal-aware C11 comment stripper banning `system`/`popen`/`exec*` calls.
-- 26 hard-negative self-tests (`self-test`, binding `"ok"` directly to `passed == total`).
+- String- and char-literal-aware C11 comment stripper banning unsafe process/string I/O calls
+  (`system`/`popen`/`exec*`/`dlopen`/`gets`/`strcpy`/`strcat`/`sprintf`/`vsprintf`/`scanf`).
+- 27 hard-negative self-tests (`self-test`, binding `"ok"` directly to `passed == total`).
 """
 
 from __future__ import annotations
@@ -84,7 +85,8 @@ _RUST_UNSAFE_RE = re.compile(
 )
 
 _C_FORBIDDEN_RE = re.compile(
-    r"\b(?:system|popen|execl|execle|execlp|execv|execve|execvp|execvpe|dlopen)\s*\("
+    r"\b(?:system|popen|execl|execle|execlp|execv|execve|execvp|execvpe|dlopen"
+    r"|gets|strcpy|strcat|sprintf|vsprintf|scanf)\s*\("
 )
 
 _PY_FORBIDDEN_DIRECT_NAMES: frozenset[str] = frozenset({"eval", "exec", "compile", "__import__"})
@@ -774,6 +776,11 @@ def run_self_tests() -> dict[str, Any]:
 
     hits_c1, _ = scan_c_file('int f(void) { const char *p = "/*"; system("id"); return 0; }\n')
     check("reject_c_comment_string_literal_mask", len(hits_c1) >= 1)
+
+    hits_c2, _ = scan_c_file(
+        'int f(char *d, const char *s) { strcpy(d, s); sprintf(d, "%s", s); return 0; }\n'
+    )
+    check("reject_c_unsafe_string_io_calls", len(hits_c2) >= 2)
 
     hits_p1, _ = scan_python_ast_forbidden('e = eval\ne(\n    "1 + 1"\n)\n')
     check("reject_python_ast_eval_alias_and_multiline", len(hits_p1) >= 1)

@@ -88,7 +88,7 @@ def test_upstream_three_repo_pin_matches_disk() -> None:
 def test_trust_audit_self_tests_and_dual_tcb_boundary() -> None:
     st = run_trust_self_tests()
     assert st["ok"] is True
-    assert st["passed"] == st["total"] and st["total"] >= 26
+    assert st["passed"] == st["total"] and st["total"] >= 27
 
     live = run_boundary_audit(REPO_ROOT)
     assert live["ok"] is True

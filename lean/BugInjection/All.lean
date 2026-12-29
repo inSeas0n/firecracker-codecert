@@ -50,15 +50,42 @@ theorem all_four_bugs_nonvacuous :
    Mutants.M3_VirtioAllowNestedIndirect.nonvacuous_separation,
    Mutants.M4_SeccompDefaultAllowAndBucketOverflow.nonvacuous_separation⟩
 
-/-- Constructive slot summary list modeling all 4 bug-injection witness slots via
-    `ConstellationCore.BugCert.SlotSummary` & `ClauseResult`. -/
-def liveBugSlots : List SlotSummary :=
-  [ { slotId := 1, clauses := [.pass] }
-  , { slotId := 2, clauses := [.pass] }
-  , { slotId := 3, clauses := [.pass] }
-  , { slotId := 4, clauses := [.pass, .pass] } ]
+/-- Dynamically compute a `ClauseResult` from an executable boolean witness separation. -/
+def evalSlotClause (code : Nat) (cleanOk buggyOk : Bool) : ClauseResult :=
+  match cleanOk && (!buggyOk) with
+  | true => .pass
+  | false => .fail code
 
-/-- All 4 live bug-injection witness slots pass via `ConstellationCore.BugCert.allSlotsPass`. -/
+/-- Constructive slot summary list dynamically evaluating all 4 bug-injection witness
+    predicates (including independent C11-seccomp and `TokenBucket` sub-clauses for slot 4)
+    via `ConstellationCore.BugCert.SlotSummary` & `ClauseResult`. -/
+def liveBugSlots : List SlotSummary :=
+  [ { slotId := 1
+      clauses := [evalSlotClause 1
+        (Mutants.M1_VmMemWrappingGpaAdd.m1CleanSafe Mutants.M1_VmMemWrappingGpaAdd.witnessM1)
+        (Mutants.M1_VmMemWrappingGpaAdd.m1BuggySafe Mutants.M1_VmMemWrappingGpaAdd.witnessM1)] }
+  , { slotId := 2
+      clauses := [evalSlotClause 2
+        (Mutants.M2_VirtioDropChainTtlCycle.m2CleanSafe Mutants.M2_VirtioDropChainTtlCycle.witnessM2)
+        (Mutants.M2_VirtioDropChainTtlCycle.m2BuggySafe Mutants.M2_VirtioDropChainTtlCycle.witnessM2)] }
+  , { slotId := 3
+      clauses := [evalSlotClause 3
+        (Mutants.M3_VirtioAllowNestedIndirect.m3CleanSafe Mutants.M3_VirtioAllowNestedIndirect.witnessM3)
+        (Mutants.M3_VirtioAllowNestedIndirect.m3BuggySafe Mutants.M3_VirtioAllowNestedIndirect.witnessM3)] }
+  , { slotId := 4
+      clauses :=
+        [ evalSlotClause 41
+            (Mutants.M4_SeccompDefaultAllowAndBucketOverflow.m4SeccompCleanSafe
+              Mutants.M4_SeccompDefaultAllowAndBucketOverflow.witnessM4)
+            (Mutants.M4_SeccompDefaultAllowAndBucketOverflow.m4SeccompBuggySafe
+              Mutants.M4_SeccompDefaultAllowAndBucketOverflow.witnessM4)
+        , evalSlotClause 42
+            (Mutants.M4_SeccompDefaultAllowAndBucketOverflow.m4BucketCleanSafe
+              Mutants.M4_SeccompDefaultAllowAndBucketOverflow.witnessM4)
+            (Mutants.M4_SeccompDefaultAllowAndBucketOverflow.m4BucketBuggySafe
+              Mutants.M4_SeccompDefaultAllowAndBucketOverflow.witnessM4) ] } ]
+
+/-- All 4 dynamically evaluated bug-injection witness slots pass via `ConstellationCore.BugCert.allSlotsPass`. -/
 theorem liveBugSlots_all_pass : allSlotsPass liveBugSlots = true := by
   decide
 

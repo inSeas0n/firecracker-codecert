@@ -53,19 +53,19 @@
   },
   "trust_audit": {
     "self_test_ok": true,
-    "self_test_passed": 26,
-    "self_test_total": 26,
+    "self_test_passed": 27,
+    "self_test_total": 27,
     "boundary_ok": true,
     "disk_receipt_parity_ok": true,
-    "tier1_spec_loc": 102,
-    "project_owned_loc": 6382,
-    "full_repo_loc": 28882,
-    "tier1_pct_project_owned": 1.5982
+    "tier1_spec_loc": 113,
+    "project_owned_loc": 6483,
+    "full_repo_loc": 28983,
+    "tier1_pct_project_owned": 1.743
   },
   "comparator_ok": true,
   "cve_reintro_receipt_ok": true,
   "remotes_ok": true,
-  "sha256_checked": false,
+  "sha256_checked": true,
   "sha256_ok": true,
   "sha256_errors": []
 }

@@ -125,7 +125,7 @@ def p1Vectors : List FcGoldenRow :=
   , ⟨"V027", "P1", "rust", "p1_rej_len_exceeds_region", false, .guestMem 0 4096 0 4097⟩
   , ⟨"V028", "P1", "rust", "p1_rej_far_oob_addr", false, .guestMem 0 65536 1048576 64⟩
   , ⟨"V029", "P1", "rust", "p1_rej_zero_addr_base_4k", false, .guestMem 4096 16384 0 4096⟩
-  , ⟨"V030", "P1", "rust", "p1_rej_single_byte_oob", false, .guestMem 8192 1 8193 1⟩
+  , ⟨"V030", "P1", "rust", "p1_rej_zero_len_at_exclusive_end", false, .guestMem 4096 16384 20480 0⟩
   , ⟨"V031", "P1", "rust", "p1_rej_single_byte_len2", false, .guestMem 8192 1 8192 2⟩
   , ⟨"V032", "P1", "rust", "p1_rej_region_wrap_exact", false, .guestMem 18446744073709551610 16 18446744073709551610 4⟩ ]
 

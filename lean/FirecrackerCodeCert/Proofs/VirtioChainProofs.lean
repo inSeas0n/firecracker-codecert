@@ -161,7 +161,8 @@ theorem evalDescChain_safe (req : DescChainReq) :
               | true =>
                 rw [h6] at ho
                 cases ho
-                exact ⟨of_decide_eq_true h1, of_decide_eq_true h2,
+                exact ⟨rfl, rfl, rfl, rfl,
+                       of_decide_eq_true h1, of_decide_eq_true h2,
                        of_decide_eq_true h3, of_decide_eq_true h4,
                        of_decide_eq_true h5, rfl⟩
   · intro ⟨h1, h2, h3, h4, h5, h6⟩

@@ -43,8 +43,8 @@ abstract: >-
   dual-engine parity vectors (64 accept + 64 reject: 112/112 #![forbid(unsafe_code)] Rust r =
   1.0 + 16/16 Linux GCC 13.3 ASan+UBSan C11 with live PR_SET_SECCOMP kernel smoke), 4/4
   isolated TempDir BugInjection kills (M1-M4, live_repo_unchanged = true, 0 unpatched live
-  upstream defects), and an Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.5982%
-  (102 / 6,382 project-owned LOC; transitive closure 2.3034%; 0.3532% across 28,882 full-repo
+  upstream defects), and an Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.7430%
+  (113 / 6,483 project-owned LOC; transitive closure 2.4371%; 0.3899% across 28,983 full-repo
   LOC including 22,500 LOC vendored canon). Independent personal research by Jordan D. Endres
   with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored
   by AWS, Amazon, the Firecracker maintainers, the rust-vmm project, OASIS, Google LLC, Google

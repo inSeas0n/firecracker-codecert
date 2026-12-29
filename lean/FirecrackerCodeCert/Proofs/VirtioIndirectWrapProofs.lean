@@ -118,7 +118,8 @@ theorem evalIndirectWrap_safe (req : IndirectWrapReq) :
           | false =>
             rw [hind] at ho
             cases ho
-            refine ⟨of_decide_eq_true h1, of_decide_eq_true h2, rfl, of_decide_eq_true h3, ?_⟩
+            refine ⟨rfl, rfl, rfl, rfl,
+                    of_decide_eq_true h1, of_decide_eq_true h2, rfl, of_decide_eq_true h3, ?_⟩
             intro htf; cases htf
           | true =>
             rw [hind] at ho
@@ -140,7 +141,8 @@ theorem evalIndirectWrap_safe (req : IndirectWrapReq) :
                     rw [h7] at ho
                     cases ho
                     have hb := blockDivisible_sound req.indirectLen VIRTIO_DESC_ALIGN h5
-                    refine ⟨of_decide_eq_true h1, of_decide_eq_true h2, rfl, of_decide_eq_true h3, ?_⟩
+                    refine ⟨rfl, rfl, rfl, rfl,
+                            of_decide_eq_true h1, of_decide_eq_true h2, rfl, of_decide_eq_true h3, ?_⟩
                     intro _
                     exact ⟨of_decide_eq_true h4, hb.2, rfl, of_decide_eq_true h6, rfl⟩
   · intro ⟨h1, h2, h3, hind⟩
